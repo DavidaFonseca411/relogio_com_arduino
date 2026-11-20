@@ -1,4 +1,4 @@
-# rel-gio-com-ardu-no-vers-o-1
+relógio com arduíno versão 1
 Relógio de arduíno feito com 6 displays de sete segmentos de cátodo comum e 6 chips registradores de deslocamento modelo 74HC595 
 para este projeto eu usei duas protoboards de 830 pontos, seis resistores de 220 ohms para cada display, seis leds de sete segmentos de catódo comum e seis chips registradores de deslocamento 74HC595 DIP e MUITOS JUMPERS
 Esse relógio não é muito bom de se fazer pois ele fica muito feio no final por causa dos muitos jumpers e fica muito grandee e eu fiz mais como um desafio para eu melhorar com o arduíno.
