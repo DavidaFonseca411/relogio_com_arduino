@@ -113,4 +113,4 @@ void updateShiftRegister() {
   shiftOut(datapin, clockpin, MSBFIRST, displayleds1);
   digitalWrite(latchpin, HIGH);
 }
-//nenhuma mudança
+//nenhuma mudança 2
