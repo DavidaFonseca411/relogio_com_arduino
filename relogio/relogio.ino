@@ -28,6 +28,9 @@ const byte digitos[10] = {
   0b11110111, // 8 (todos acesos exceto dp)
   0b11110110  // 9 (a, b, c, d, f, g ligados)
 };
+
+byte tecladolinhas = 0b11110000;
+
 unsigned long intervalo = 0;
 byte displayleds1 = 0b00000000;
 byte displayleds2 = 0b00000000;
@@ -105,6 +108,7 @@ if(b >= 4 && n >= 2){
 
 void updateShiftRegister() {
   digitalWrite(latchpin, LOW);
+  shiftOut(datapin, clockpin, MSBFIRST, tecladolinhas);
   shiftOut(datapin, clockpin, MSBFIRST, displayleds6);
   shiftOut(datapin, clockpin, MSBFIRST, displayleds5);
   shiftOut(datapin, clockpin, MSBFIRST, displayleds4);
@@ -113,4 +117,3 @@ void updateShiftRegister() {
   shiftOut(datapin, clockpin, MSBFIRST, displayleds1);
   digitalWrite(latchpin, HIGH);
 }
-//nenhuma mudança 2
