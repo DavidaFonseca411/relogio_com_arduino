@@ -7,11 +7,22 @@ azul = QF = f = 1
 roxo = QG = a = 1
 cinza = QH = b = 1
 
-SER = 13 = amarelo = datapin
-RCLK = 12 = laranja = latchpin
-SRCLK = 11 = verde = clockPin
+datapin_QH = 9 = verde = datapin do 165
+load_SHLD = 10 = roxo = SHLD do 165
+SER = 13 = amarelo = datapin do 595
+RCLK = 12 = laranja = latchpin  do 595
+SRCLK = 11 = verde = clockPin 595 e do 165
 */
 
+char teclado[4][4] = {
+  {'1', '2', '3', 'A'},
+  {'4', '5', '6', 'B'},
+  {'7', '8', '9', 'C'},
+  {'*', '0', '#', 'D'}
+};
+
+#define datapin_QH  9
+#define load_SHLD  10
 # define datapin 13
 # define latchpin 12
 # define clockpin 11
@@ -29,7 +40,8 @@ const byte digitos[10] = {
   0b11110110  // 9 (a, b, c, d, f, g ligados)
 };
 
-byte tecladolinhas = 0b11110000;
+byte dadosentradas = 0b00000000;
+byte saidas = 0b11111111;
 
 unsigned long intervalo = 0;
 byte displayleds1 = 0b00000000;
@@ -46,8 +58,12 @@ int b = 0;
 int n = 1;
 void updateShiftRegister();
 
+int relogsim = 0;
+
 void setup() {
   // put your setup code here, to run once:
+pinMode(load_SHLD, OUTPUT);
+pinMode(datapin_QH, INPUT);
 pinMode(datapin, OUTPUT);
 pinMode(latchpin, OUTPUT);
 pinMode(clockpin, OUTPUT);
@@ -64,6 +80,41 @@ updateShiftRegister();
 void loop() {
   // put your main code here, to run repeatedly:
 if (millis() - intervalo >= 1000){
+
+for(int linhas = 0; linhas < 4; linhas++){
+byte saidas = 0b11111111;
+bitWrite(saidas, linhas, LOW);
+
+updateShiftRegister();
+  digitalWrite(load_SHLD, LOW);
+  digitalWrite(load_SHLD, HIGH);
+
+
+  for(int a = 7; a >= 0; a--){
+  bitWrite(dadosentradas, a, digitalRead(datapin_QH));
+  digitalWrite(clockpin, HIGH);
+  digitalWrite(clockpin, LOW);
+  }
+
+  for(int colunas = 0; colunas < 4; colunas++){
+  if(bitRead(dadosentradas, colunas) == LOW){
+  Serial.println(teclado[linhas][colunas]);
+  if(linhas == 3 && colunas == 3){
+  relogsim = 1;
+
+  }
+  if(linhas == 0 && colunas == 0){
+  relogsim = 0;
+
+  }
+
+  }
+  }
+
+}
+
+if (relogsim == 0){
+
 displayleds1 = digitos[y];
 displayleds2 = digitos[z];
 displayleds3 = digitos[c] | 0b00001000;
@@ -99,7 +150,7 @@ if(b >= 4 && n >= 2){
   n = 0;
 }
 }
-
+}
 
 
 
@@ -108,7 +159,7 @@ if(b >= 4 && n >= 2){
 
 void updateShiftRegister() {
   digitalWrite(latchpin, LOW);
-  shiftOut(datapin, clockpin, MSBFIRST, tecladolinhas);
+  shiftOut(datapin, clockpin, MSBFIRST, saidas);
   shiftOut(datapin, clockpin, MSBFIRST, displayleds6);
   shiftOut(datapin, clockpin, MSBFIRST, displayleds5);
   shiftOut(datapin, clockpin, MSBFIRST, displayleds4);
